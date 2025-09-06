@@ -1,3 +1,10 @@
+# Installation
+To install ABRAM, call: 
+
+`abram_install()`
+
+from the folder where you cloned the repository. You can now call this same function from everywhere in your system and the required paths will be added to the MATLAB path.
+
 # General Architecture
 The tool architecture is object-oriented and is based on a render object that is used as rendering agent and main container and manipulator of data for each rendering session. The input data is provided by the user with YML files. The user interfaces with the rendering agent by modifying its properties and calling the rendering method to generate a new rendering every time a property is modified.
 
