@@ -13,10 +13,12 @@ To generate new renderings, the rend properties can be modified with the desired
 
 `rend = rend.rendering()`
 
-By using the rend object, most of the pre-processing activities can be skipped to reduce the computational times. 
+It is suggested to use the rend object in this way to skip most of the pre-processing activities and lower the computational times. 
 
 # YML Configuration File
 A single YML file is used as main configuration file. The YML file is read by the rendering agent at runtime, which carry out all the required loading and pre-processing activities. The YML file contains information on the scene, the geometry, the user settings, and the pointers to external data such as texture maps. 
+
+An overview of the structure of the configuration file and its possible entries is shown in the following. Many fields can be omitted when in doubt. Note that the SI units are always used (meters).
 
 ## star
 
@@ -24,37 +26,39 @@ A single YML file is used as main configuration file. The YML file is read by th
     - Example: `5782.0`
 - **radius**: Star's radius in meters (m).
     - Example: `6.95E8`
-
-***
+- **type**: Star's type. Choose one among:
+    - `bb`: black-body type, use the ideal spectrum of a black body at the given temperature.
+    - `sun`: use the Sun tabulated spectrum, provided it was downloaded from https://rredc.nrel.gov/solar/spectra/am0/.
 
 ## body
 
-- **radius**: Radius of the celestial body in meters (m).
+- **radius**: Radius of the celestial body in meters (m). If ellipsoid, provide radii as 2 (semi-major axis and semi-minor axis) or 3 (semi-major axis, intermediate axis and semi-minor axis) elements vector.
     - Example: `1737400.0`
 - **albedo**: The reflectance coefficient of the body, dimensionless.
     - Example: `0.12`
-- **albedo_type**: Type of albedo used in computation.
-    - Options: `'bond'`, `'geometric'`, `'normal'`
-- **maps**: Collection of surface maps.
-    - **albedo**: Albedo map with filename, depth (bit depth), and mean albedo.
+- **albedo_type**: Type of albedo used in computation. Choose one among:
+    - `bond`
+    - `geometric`
+    - `normal`
+- **maps**: Collection of texture maps. For each map the filepath and the bit depth must be provided. For each map some optional parameters such as the scale, the mean, the shift, the frame can be provided.
+    - **albedo**: this map provides the local albedo value of the surface. the albedo is of the type defined by the albedo_type field.
         - Example: `{filename: moon/lroc_cgi/lroc_color_poles_2k.tif, depth: 8.0, mean: 0.12}`
-    - **displacement**: Displacement map specifying filename, depth, and scale factor.
+    - **displacement**: this map provides the local displacement value with respect to the reference sphere.
         - Example: `{filename: moon/ldem_4.tif, depth: 1, scale: 1000.0}`
-    - **normal**: Normal map with filename, depth, and frame of reference.
+    - **normal**: this map provides the local orientation of the surface in body-fixed or local topographic frame.
         - Example: `{filename: moon/Moon_LRO_LOLA_NBM_Global_4ppd_pizzetti2025.tif, depth: 32.0, frame: body}`
-    - **horizon**: Horizon map specifying filename and depth.
+    - **horizon**: this map provides the critical elevation under which the occlusion check is performed for each point on the surface.
         - Example: `{filename: moon/Moon_LRO_LOLA_HM_Global_4ppd_pizzetti2025.tif, depth: 1}`
 - **radiometry**: Defines the reflection model of the body's surface. Choose one among:
     - `lambert`: Lambertian reflection.
-    - `oren`: Oren-Nayar reflection for rough surfaces; requires roughness parameter.
-    - `specular`: Specular reflection for shiny surfaces; requires shininess.
-    - `phong`: Phong reflection model blending Lambert and Specular; requires shininess, weight_lambert, and weight_specular.
+    - `lommel`: Lommel-Seeliger reflection.
+    - `area`: Area reflection.
+    - `oren`: Oren-Nayar reflection for rough surfaces; requires `roughness `parameter.
+    - `specular`: Specular reflection for shiny surfaces; requires `shininess` parameter.
+    - `phong`: Phong reflection model blending Lambert and Specular; requires `shininess`, `weight_lambert`, and `weight_specular` parameters.
     - `hapke`: Hapke reflection model suited for the Moon surface; requires parameters array `[b_HG, c_HG, B0_CBOE, h_CBOE, B0_SHOE, h_SHOE, roughness, filling_factor]`.
 
-***
-
 ## camera
-
 - **exposure_time**: Exposure duration in seconds.
 - **focal_length**: Lens focal length in meters.
 - **f_number**: F-stop number, dimensionless.
@@ -68,7 +72,7 @@ A single YML file is used as main configuration file. The YML file is read by th
     - `lambda_min`: array of wavelength band lower limits (meters).
     - `lambda_max`: array of wavelength band upper limits (meters).
     - `values`: efficiency values for each band (dimensionless).
-    - `sampling`: `'piecewise'` or `'midpoint'` method for sampling.
+    - `sampling`: `piecewise` or `midpoint` method for sampling.
 - **transmittance**: Optical transmittance of the detector characterized by similar arrays and sampling methods as quantum_efficiency.
 - **noise**: Noise characteristics:
     - **shot**: Shot noise flag and seed.
@@ -76,50 +80,40 @@ A single YML file is used as main configuration file. The YML file is read by th
     - **dark**: Dark current noise with flag, sigma, mean, and seed.
     - **readout**: Readout noise with flag, sigma, and seed.
 
-***
-
 ## scene
-
 - **distance_body2star**: Distance between body and star in meters.
 - **distance_body2cam**: Distance between body and camera in meters.
 - **phase_angle**: Phase angle in radians.
 - **rollpitchyaw_cami2cam**: Attitude angles (roll, pitch, yaw) of Camera frame relative to Camera Ideal frame in radians; list format.
 - **rollpitchyaw_csf2iau**: Attitude angles of Camera-target-Sun frame relative to International Astronomical Union frame in radians; list format.
 
-***
-
 ## setting
-
 - **general**
     - `parallelization`: Boolean flag for multithreading; `false` for single-thread.
     - Optionally specify workers: `{parallelization: true, workers: auto}`
 - **discretization**
-    - `method`: `'fixed'` or `'adaptive'`
+    - `method`: `fixed` or `adaptive`
     - `number_points` (if fixed): number of points.
     - `accuracy` (if adaptive): `'high'`, `'medium'`, `'low'` or numeric points per pixel.
 - **sampling**
-    - `method`: `'uniform'` or `'projecteduniform'`
+    - `method`: `uniform` or `projecteduniform`
 - **integration**
-    - `method`: `'integral'`, `'trapz'` (with `number_points`), or `'constant'`
+    - `method`: `integral`, `trapz` (with `number_points`), or `constant`
 - **gridding**
-    - `method`: `'sum'` or `'weightedsum'`
-    - If `weightedsum`, specify `algorithm`: `'area'`, `'diff'`, `'invsquared'`, or `'gaussian'`
+    - `method`: `sum` or `weightedsum`
+    - If `weightedsum`, specify `algorithm`: `area`, `diff`, `invsquared`, or `gaussian`
 - **reconstruction**
-    - `granularity`: numeric or `'auto'`
-    - `filter`: `'nearest'`, `'bilinear'`, `'bicubic'`, `'lanczos2'`, `'lanczos3'`, `'gaussian'`, `'osculatory'`
+    - `granularity`: numeric or `auto`
+    - `filter`: `nearest`, `bilinear`, `bicubic`, `lanczos2`, `lanczos3`, `gaussian`, `osculatory`
     - `antialiasing`: boolean flag for anti-aliasing
-- **processing**
-    - Flags for image post-processing effects: `distortion`, `diffraction`, `blooming`, `noise` (true/false)
 - **saving**
     - `filename`: Output filename without extension.
     - `format`: File format such as `png`, `jpg`, etc.
     - `depth`: Bit depth for the saved image (e.g., 8, 16).
 
-
 # Texture Maps
 
 # Tutorial Scripts
-## Ex
 The repository also includes some tutorials to help users become familiar with the toolbox:
 - moon_trajectory: generate a dataset of Moon images along a trajectory defined in ECI or IAU Body-fixed frame
 - hyperspectral_texture: how to embed an high-resolution hyperspectral albedo texture tile in the rendering workflow
