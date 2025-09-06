@@ -1,5 +1,5 @@
 # General Architecture
-The architecture is object-oriented with a render object that is used as rendering agent and main container of data for each rendering session. The user interfaces with the rendering agent by modifying its properties and calling the rendering method to generate a new rendering.
+The tool architecture is object-oriented and is based on a render object that is used as rendering agent and main container of data for each rendering session. The user interfaces with the rendering agent by modifying its properties and calling the rendering method to generate a new rendering.
 
 # Configuration Files
 A single YML file is used as main configuration file. The YML file is read by the rendering agent at runtime, which carry out all the required loading and pre-processing activities. The YML file contains information on the scene, the geometry, the user settings, and the pointers to external data such as texture maps. 
