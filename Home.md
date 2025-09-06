@@ -23,3 +23,10 @@ clone the repository and the linked submodules by running the following git comm
 `git submodule update`
 
 Then, simply run the script _call()_ to generate your first rendering. If everything goes smooth, you should see an image of the Moon appear on the main installation folder. Otherwise, please refer to the [DEBUG](https://github.com/andrepiz/abram/wiki/DEBUG) section.
+
+# Dependencies
+ABRAM has been developed and tested in MATLAB r2023b with the following packages installed:
+- Image Processing Toolbox (required)
+- Parallel Computing Toolbox (required only for multi-thread rendering)
+- Statistics and Machine Learning Toolbox (required only for image noises)
+  
