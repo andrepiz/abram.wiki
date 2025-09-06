@@ -30,6 +30,7 @@ ABRAM has been developed and tested in MATLAB r2023b with the following packages
 - Parallel Computing Toolbox (required only for multi-thread rendering)
 - Statistics and Machine Learning Toolbox (required only for image noises)
   
+# Rendering Examples
 <p align="center">
   <img src="https://github.com/user-attachments/assets/9211622b-cfd4-4cae-a7a2-45427ed514c9" height="200" />
   <img src="https://github.com/user-attachments/assets/2331dccb-6b9b-4926-b54e-6c5d374c27fd" height="200" />
