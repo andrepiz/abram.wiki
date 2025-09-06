@@ -1,4 +1,4 @@
-# MATLAB Installation
+# Initialization
 To install ABRAM for the first time, run the following command in MATLAB: 
 
 `abram_install()`
