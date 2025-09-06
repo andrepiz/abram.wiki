@@ -22,4 +22,4 @@ clone the repository and the linked submodules by running the following git comm
 
 `git submodule update`
 
-Then, simply run the script _call()_ to generate your first rendering. If everything goes smooth, you should see an image of the Moon appear on the main installation folder. Otherwise, please refer to [debugging](https://github.com/andrepiz/abram/wiki/FAQ-&-DEBUG#debugging).
+Then, simply run the script _call()_ to generate your first rendering. If everything goes smooth, you should see an image of the Moon appear on the main installation folder. Otherwise, please refer to the [DEBUG](https://github.com/andrepiz/abram/wiki/DEBUG) section.
