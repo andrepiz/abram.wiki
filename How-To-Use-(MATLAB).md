@@ -22,7 +22,7 @@ To generate new renderings, the `rend `properties can be modified with the desir
 
 It is suggested to use the `rend `object in this way to skip most of the pre-processing activities and lower the computational times. Note that multiple objects can be generated and treated as separate entities.
 
-# YML Configuration File
+# YML Input File Structure
 A single YML file is used as main configuration file. The YML file is read by the rendering agent at runtime, which carry out all the required loading and pre-processing activities. The YML file contains information on the scene, the geometry, the user settings, and the pointers to external data such as texture maps. 
 
 An overview of the structure of the configuration file and its possible entries is shown in the following. Many fields can be omitted when in doubt. Note that the SI units are always used (meters).
@@ -119,6 +119,11 @@ An overview of the structure of the configuration file and its possible entries 
     - `depth`: Bit depth for the saved image (e.g., 8, 16).
 
 # Texture Maps
+The user can provide texture maps to increase the fidelity of the rendering. Examples of renderings using only albedo (left), albedo + displacement (middle) and albedo + displacement + normal (right) are shown in the following: 
+
+![temp](https://github.com/user-attachments/assets/20ef4518-5e67-48cf-a2be-605e1f6d0abc)
+
+Normal maps of different planets and moons of the solar system have been generated as byproduct of ABRAM development and are available at the following [link](https://zenodo.org/records/14936972).
 
 # Tutorial Scripts
 The repository also includes some tutorials to help users become familiar with the toolbox:
