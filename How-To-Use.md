@@ -1,7 +1,21 @@
 # General Architecture
-The tool architecture is object-oriented and is based on a render object that is used as rendering agent and main container of data for each rendering session. The user interfaces with the rendering agent by modifying its properties and calling the rendering method to generate a new rendering.
+The tool architecture is object-oriented and is based on a render object that is used as rendering agent and main container and manipulator of data for each rendering session. The input data is provided by the user with YML files. The user interfaces with the rendering agent by modifying its properties and calling the rendering method to generate a new rendering every time a property is modified.
 
-# Configuration Files
+To initialize the rendering agent, the render() method is called:
+
+`rend = abram.render()`
+
+The same method can also be called with the filepath of an input configuration file to generate the first rendering:
+
+`rend = abram.render('YOUR_FILE.YML')`
+
+To generate new renderings, the rend properties can be modified with the desired parameters (for instance, new pose or new camera properties), then the rendering method is called to generate a new rendering: 
+
+`rend = rend.rendering()`
+
+By using the rend object, most of the pre-processing activities can be skipped to reduce the computational times. 
+
+# YML Configuration File
 A single YML file is used as main configuration file. The YML file is read by the rendering agent at runtime, which carry out all the required loading and pre-processing activities. The YML file contains information on the scene, the geometry, the user settings, and the pointers to external data such as texture maps. 
 
 ## star
@@ -101,18 +115,6 @@ A single YML file is used as main configuration file. The YML file is read by th
     - `format`: File format such as `png`, `jpg`, etc.
     - `depth`: Bit depth for the saved image (e.g., 8, 16).
 
-
-
-# User Interface
-Provide the filepath to the yml file to the _abram.render_ constructor method to initialize the rendering agent rend and generate the first image:
-
-`rend = abram.render('YOUR_FILE.YML')`
-
-To generate new renderings, the rend properties can be modified with the desired parameters (for instance, new pose or new camera properties), then the rendering method is called to generate a new rendering: 
-
-`rend = rend.rendering()`
-
-By using the rendering agent object, most of the pre-processing activities can be skipped and this enables lower computational times. 
 
 # Texture Maps
 
