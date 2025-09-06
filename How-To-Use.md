@@ -1,9 +1,9 @@
 # Installation
-To install ABRAM, call: 
+To install ABRAM for the first time, call: 
 
 `abram_install()`
 
-from the folder where you cloned the repository. You can now call this same function from everywhere in your system and the required paths will be added to the MATLAB path.
+from the folder where you cloned the repository. From now on, you can call this same function from everywhere in your system and the required paths will be added to the MATLAB path.
 
 # General Architecture
 The tool architecture is object-oriented and is based on a render object that is used as rendering agent and main container and manipulator of data for each rendering session. The input data is provided by the user with YML files. The user interfaces with the rendering agent by modifying its properties and calling the rendering method to generate a new rendering every time a property is modified.
@@ -16,11 +16,11 @@ The same method can also be called with the filepath of an input configuration f
 
 `rend = abram.render('YOUR_FILE.YML')`
 
-To generate new renderings, the rend properties can be modified with the desired parameters (for instance, new pose or new camera properties), then the rendering method is called to generate a new rendering: 
+To generate new renderings, the `rend `properties can be modified with the desired parameters (for instance, new pose or new camera properties), then the rendering method is called to generate a new rendering: 
 
 `rend = rend.rendering()`
 
-It is suggested to use the rend object in this way to skip most of the pre-processing activities and lower the computational times. 
+It is suggested to use the `rend `object in this way to skip most of the pre-processing activities and lower the computational times. Note that multiple objects can be generated and treated as separate entities.
 
 # YML Configuration File
 A single YML file is used as main configuration file. The YML file is read by the rendering agent at runtime, which carry out all the required loading and pre-processing activities. The YML file contains information on the scene, the geometry, the user settings, and the pointers to external data such as texture maps. 
