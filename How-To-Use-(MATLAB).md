@@ -16,11 +16,11 @@ The same method can also be called with the filepath of an input configuration f
 
 `rend = abram.render('YOUR_FILE.YML')`
 
-To generate new renderings, the `rend `properties can be modified with the desired parameters (for instance, new pose or new camera properties), then the rendering method is called to generate a new rendering: 
+To generate new renderings, the `rend` properties can be modified with the desired parameters (for instance, new pose or new camera properties), then the rendering method is called to generate a new rendering: 
 
 `rend = rend.rendering()`
 
-It is suggested to use the `rend `object in this way to skip most of the pre-processing activities and lower the computational times. Note that multiple objects can be generated and treated as separate entities.
+It is suggested to use the `rend` object in this way to skip most of the pre-processing activities and lower the computational times. Note that multiple objects can be generated and treated as separate entities.
 
 # YML Input File Structure
 A single YML file is used as main configuration file. The YML file is read by the rendering agent at runtime, which carry out all the required loading and pre-processing activities. The YML file contains information on the scene, the geometry, the user settings, and the pointers to external data such as texture maps. 
@@ -126,6 +126,10 @@ The user can provide texture maps to increase the fidelity of the rendering. Exa
 Normal maps of different planets and moons of the solar system have been generated as byproduct of ABRAM development and are available at the following [link](https://zenodo.org/records/14936972).
 
 # Tutorial Scripts
+Basic tutorial scripts are contained in the main folder:
+- [call()](https://github.com/andrepiz/abram/blob/main/call.m): single-rendering call with single-thread or multi-thread parallelization and a simple post-processing script.
+- [call_multi()](https://github.com/andrepiz/abram/blob/main/call_multi.m): multi-rendering call.
 The repository also includes some tutorials to help users become familiar with the toolbox:
-- moon_trajectory: generate a dataset of Moon images along a trajectory defined in ECI or IAU Body-fixed frame
-- hyperspectral_texture: how to embed an high-resolution hyperspectral albedo texture tile in the rendering workflow
+- [hyperspectral_texture](https://github.com/andrepiz/abram/blob/main/test/tutorial/hyperspectral_texture/call_hyperspectral_texture.m): this tutorials shows how to embed an high-resolution hyperspectral albedo texture tile in the rendering workflow
+- [moon_trajectory_eci](https://github.com/andrepiz/abram/blob/main/test/tutorial/moon_trajectory/call_moon_trajectory_eci.m): generate a dataset of Moon images along a trajectory defined in ECI.
+- [moon_trajectory_iau](https://github.com/andrepiz/abram/blob/main/test/tutorial/moon_trajectory/call_moon_trajectory_iau.m): generate a dataset of Moon images along a trajectory defined in IAU Moon body-fixed. 
