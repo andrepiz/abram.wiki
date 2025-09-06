@@ -4,10 +4,6 @@ The tool architecture is object-oriented and is based on a render object that is
 # Configuration Files
 A single YML file is used as main configuration file. The YML file is read by the rendering agent at runtime, which carry out all the required loading and pre-processing activities. The YML file contains information on the scene, the geometry, the user settings, and the pointers to external data such as texture maps. 
 
-
-***
-# Configuration File Documentation
-
 ## star
 
 - **temperature**: Star's temperature in Kelvin (K).
