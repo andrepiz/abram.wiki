@@ -15,6 +15,8 @@ To generate new renderings, the rend properties can be modified with the desired
 
 By using the rendering agent object, most of the pre-processing activities can be skipped and this enables lower computational times. 
 
+# Texture Maps
+
 # Tutorial Scripts
 ## Ex
 The repository also includes some tutorials to help users become familiar with the toolbox:
