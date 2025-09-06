@@ -1,5 +1,5 @@
-# Installation
-To install ABRAM for the first time, call: 
+# MATLAB Installation
+To install ABRAM for the first time, run the following command in MATLAB: 
 
 `abram_install()`
 
@@ -8,7 +8,7 @@ from the folder where you cloned the repository. From now on, you can call this 
 # General Architecture
 The tool architecture is object-oriented and is based on a render object that is used as rendering agent and main container and manipulator of data for each rendering session. The input data is provided by the user with YML files. The user interfaces with the rendering agent by modifying its properties and calling the rendering method to generate a new rendering every time a property is modified.
 
-To initialize the rendering agent, the render() method is called:
+To initialize the rendering agent, the `render()` method is called:
 
 `rend = abram.render()`
 
