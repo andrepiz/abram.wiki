@@ -1,8 +1,16 @@
-Welcome to ABRAM wiki!
+<img width="400" height="400" alt="logo_abram_transparent_black" src="https://github.com/user-attachments/assets/e5a4fd03-7727-4019-9e9e-e6cdd823153e" />
 
-# The Astronomical Bodies Rendering Application for Mission design (ABRAM) 
+# Overview
 
-ABRAM is a physically-based render engine tailored for celestial objects such as planets, moons and small bodies. ABRAM can be used the generation of datasets for training or testing of vision-based navigation algorithms, for camera design and radiometry-related analysis. ABRAM has been geometrically and radiometrically validated against analytical models and ground truth images taken from ground and from space.
+The Astronomical Bodies Rendering Application for Mission design (ABRAM) is a physically-based render engine tailored for celestial objects such as planets, moons and small bodies. ABRAM can be used for the generation of image datasets, for camera design and radiometry-related analysis, and for the usage of hardware-in-the-loop optical facilities. ABRAM has been geometrically and radiometrically validated against analytical models and ground truth images taken from ground and from space.
+
+Some of its core functionalities are: 
+* High-Quality Image (uint8, uint16, double) and depth map generation
+* Multi-Spectral Renderings (monochromatic, panchromatic, RGB, etc...)
+* Customizable Shaders (lambert, lommel-seeliger, area, specular, phong, hapke, etc...)
+* High-Resolution Global or Tiled Texture Maps (albedo, displacement, normal, horizon)
+* CPU-based with double-floating point precision
+* 1-10 Hz rendering frame rates with the current MATLAB implementation
 
 # Installation
 
@@ -14,6 +22,4 @@ clone the repository and the linked submodules by running the following git comm
 
 `git submodule update`
 
-Then, simply run the script _call()_ to generate your first rendering. If everything goes smooth, you should see an image of the Moon appear on the main installation folder. Otherwise, please refer to [debugging](https://github.com/andrepiz/abram/wiki/FAQ-&-DEBUG#debugging)
-
-
+Then, simply run the script _call()_ to generate your first rendering. If everything goes smooth, you should see an image of the Moon appear on the main installation folder. Otherwise, please refer to [debugging](https://github.com/andrepiz/abram/wiki/FAQ-&-DEBUG#debugging).
