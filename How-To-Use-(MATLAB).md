@@ -118,6 +118,36 @@ An overview of the structure of the configuration file and its possible entries 
     - `format`: File format such as `png`, `jpg`, etc.
     - `depth`: Bit depth for the saved image (e.g., 8, 16).
 
+# Output Object File Structure
+The `rend` object contains the output of the rendering in terms of adimensionalized 3D Point Cloud (cloud), adimensional Power-to-Radiance PL Coefficient Matrix (matrix), Electron Count Rate array (ecr), electron count array (ec), noise matrices (noise), final image in double format (img) and adimensional depth map (depth):
+ 
+            cloud: [1×1 struct]
+           matrix: [1×1 struct]
+              ecr: [1024×1024 double]
+               ec: [1024×1024 double]
+            noise: [1×1 struct]
+              img: [1024×1024 double]
+            depth: [1×1 struct]
+
+The `rend` object also contains some post-processed useful data such as the horizontal and vertical ground sampling distance at nadir (gsd), the body dimension in angular and pixel unit of measures (bodyAngSize, bodyPxSize), the center of the body projected on the image (bodyPxCenter), the matrix and vector of the conic coefficients (conicMat, conicVec).
+
+              gsd: [2.5735e+03 2.5735e+03]
+      bodyAngSize: 0.0347
+       bodyPxSize: [663.4711 663.4711]
+     bodyPxCenter: [2×1 double]
+         conicMat: [3×3 double]
+         conicVec: [9.0896e-22 5.6424e-37 9.0896e-22 -9.3169e-19 -9.3169e-19 3.7746e-16]
+
+Finally, inside this object the original input data is stored:
+
+             star: [1×1 abram.star]
+             body: [1×1 abram.body]
+           camera: [1×1 abram.camera]
+            scene: [1×1 abram.scene]
+          setting: [1×1 abram.setting]
+
+which can be modified directly by accessing the fields of the nested objects in order to generate a new rendering with different data. 
+
 # Texture Maps
 The user can provide texture maps to increase the fidelity of the rendering. Examples of renderings using only albedo (left), albedo + displacement (middle) and albedo + displacement + normal (right) are shown in the following: 
 
@@ -127,8 +157,9 @@ Normal maps of different planets and moons of the solar system have been generat
 
 # Tutorial Scripts
 Basic tutorial scripts are contained in the main folder:
-- [call()](https://github.com/andrepiz/abram/blob/main/call.m): single-rendering call with single-thread or multi-thread parallelization and a simple post-processing script.
-- [call_multi()](https://github.com/andrepiz/abram/blob/main/call_multi.m): multi-rendering call.
+- [call](https://github.com/andrepiz/abram/blob/main/call.m): single-rendering call with single-thread or multi-thread parallelization and a simple post-processing script.
+- [call_multi](https://github.com/andrepiz/abram/blob/main/call_multi.m): multi-rendering call.
+
 The repository also includes some tutorials to help users become familiar with the toolbox:
 - [hyperspectral_texture](https://github.com/andrepiz/abram/blob/main/test/tutorial/hyperspectral_texture/call_hyperspectral_texture.m): this tutorials shows how to embed an high-resolution hyperspectral albedo texture tile in the rendering workflow
 - [moon_trajectory_eci](https://github.com/andrepiz/abram/blob/main/test/tutorial/moon_trajectory/call_moon_trajectory_eci.m): generate a dataset of Moon images along a trajectory defined in ECI.
