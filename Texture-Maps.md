@@ -85,9 +85,9 @@ Horizon maps are not available open-source and must be produced by the user depe
 ## Hyperspectral Maps
 By default, each map is treated as monochromatic. In case an hyperspectral map is provided, ABRAM will take the mean of every channel. If the user wants to treat each channel separately, the dimension parameter of the map must be set to hyperspectral. In this case, the user can also provide the waveband for each channel and separate processing parameters for each channel.
 
-The following ABRAM syntax will load the hyperspectral WAC 3-band RGB (R=689 nm, G=415 nm, and B=321 nm) median mosaic of the Moon, specifying the waveband limits for each channel, the general bandwidth of observation equal to the camera bandwidth, and remapping the domain differently for each channel:
-
 <img width="400" height="200" src="https://github.com/user-attachments/assets/1404c4d8-ec18-4c4e-8713-a9608007a0e2" />
+
+The following ABRAM syntax will load the hyperspectral WAC 3-band RGB (R=689 nm, G=415 nm, and B=321 nm) median mosaic of the Moon, specifying the waveband limits for each channel, the general bandwidth of observation equal to the camera bandwidth, and remapping the domain differently for each channel:
 
     rend.body.maps.albedo.filename = 'moon\lroc_rgb\WAC_HAPKE_3BAND_E350N0450.tiff';
     rend.body.maps.albedo.dimension = 'hyperspectral';
