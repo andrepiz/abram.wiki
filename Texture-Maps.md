@@ -99,7 +99,7 @@ The following ABRAM syntax will load the hyperspectral WAC 3-band RGB (R=689 nm,
 ## Tiled Maps
 By default, each map is treated as global. If the user wants to use a tile, they must provide the new cropped map and specify the limits in longitude and latitude.
 
-The following ABRAM syntax will load the tiled map, setting the map limits equal to the ones provided by the map metadata:
+The following ABRAM syntax will load the tiled map, setting the map limits between 0 and 90 deg longitude and between 0 and 70 deg latitude:
 
     rend.body.maps.albedo.filename = 'moon\lroc_rgb\WAC_HAPKE_3BAND_E350N0450.tiff';
     rend.body.maps.albedo.limits = deg2rad([0, 90.0131579; 0, 70.0131579]);
