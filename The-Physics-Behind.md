@@ -1,6 +1,7 @@
 # Methodology
 The tool integrates radiometry equations on discretized surface sectors of a sphere according to the desired Bidirectional Reflectance Distribution Function (BRDF), resulting in a 3D point cloud of points that is then direct-gridded to the image frame. 
 
+<img width="1080" height="688" alt="flowchart" src="https://github.com/user-attachments/assets/ba387a90-2066-404d-8936-bcdbc08010d3" />
 
 Several BRDFs are implemented and the user can mix them to find the more realistic model depending on the body considered. 
 
