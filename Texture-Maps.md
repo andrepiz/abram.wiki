@@ -82,24 +82,19 @@ Horizon maps are saved in single format and must be loaded setting to 1 the bit 
 
 Horizon maps are not available open-source and must be produced by the user depending on the needs. 
 
-## Hyperspectral Maps
+## Tiled & Hyperspectral Maps
+By default, each map is treated as global. If the user wants to use a tile, they must provide the new cropped map and specify the limits in longitude and latitude.
+
 By default, each map is treated as monochromatic. In case an hyperspectral map is provided, ABRAM will take the mean of every channel. If the user wants to treat each channel separately, the dimension parameter of the map must be set to hyperspectral. In this case, the user can also provide the waveband for each channel and separate processing parameters for each channel.
 
 <img width="400" height="200" src="https://github.com/user-attachments/assets/1404c4d8-ec18-4c4e-8713-a9608007a0e2" />
 
-The following ABRAM syntax will load the hyperspectral WAC 3-band RGB (R=689 nm, G=415 nm, and B=321 nm) median mosaic of the Moon, specifying the waveband limits for each channel, the general bandwidth of observation equal to the camera bandwidth, and remapping the domain differently for each channel:
+The following ABRAM syntax will load the hyperspectral WAC 3-band RGB (R=689 nm, G=415 nm, and B=321 nm) mosaic tile of the Moon between 0 and 90 deg longitude and between 0 and 70 deg latitude, setting the correct map limits, specifying the waveband limits for each channel, the general bandwidth of observation equal to the camera bandwidth, and remapping the domain differently for each channel:
 
     rend.body.maps.albedo.filename = 'moon\lroc_rgb\WAC_HAPKE_3BAND_E350N0450.tiff';
+    rend.body.maps.albedo.limits = deg2rad([0, 90.0131579; 0, 70.0131579]);
     rend.body.maps.albedo.dimension = 'hyperspectral';
     rend.body.maps.albedo.lambda_min = [321 + ((321 + 415)/2 - 415), (321 + 415)/2, (689 + 415)/2]*1e-9;
     rend.body.maps.albedo.lambda_max = [(321 + 415)/2, (689 + 415)/2, 689 + ((689 + 415)/2 - 415)]*1e-9;
     rend.body.maps.albedo.bandwidth = [rend.camera.QExT.lambda_min(1), rend.camera.QExT.lambda_max(end)];
     rend.body.maps.albedo.domain = [0.08, 0.2; 0.12, 0.28; 0.24, 0.48];
-
-## Tiled Maps
-By default, each map is treated as global. If the user wants to use a tile, they must provide the new cropped map and specify the limits in longitude and latitude.
-
-The following ABRAM syntax will load the tiled map, setting the map limits between 0 and 90 deg longitude and between 0 and 70 deg latitude:
-
-    rend.body.maps.albedo.filename = 'moon\lroc_rgb\WAC_HAPKE_3BAND_E350N0450.tiff';
-    rend.body.maps.albedo.limits = deg2rad([0, 90.0131579; 0, 70.0131579]);
