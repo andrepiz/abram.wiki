@@ -82,7 +82,7 @@ Horizon maps are saved in single format and must be loaded setting to 1 the bit 
 
     horizon: {filename: moon/Moon_LRO_LOLA_HM_Global_4ppd_pizzetti2025.tif, depth: 1}
 
-Horizon maps are not available open-source and must be produced by the user depending on the needs. 
+Horizon maps are not available open-source and must be produced by the user depending on the needs. Horizon maps for different planets and moons of the solary system will be made available open-source soon by the author. 
 
 ## Tiled & Hyperspectral Maps
 By default, each map is treated as global. If the user wants to use a tile, they must provide the new cropped map and specify the limits in longitude and latitude.
