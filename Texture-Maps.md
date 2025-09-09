@@ -1,6 +1,8 @@
 ## Albedo
 Albedo maps provide the local reflection coefficient at each longitude and latitude coordinate. Albedo maps can be monochromatic (same albedo value across the entire spectrum) or hyperspectral (different values for each channel). 
 
+The albedo maps must be stored in the inputs/maps/albedo folder of the main ABRAM directory. 
+
 <img width="400" height="200" alt="chromatic_aberration_lateral" src="https://github.com/user-attachments/assets/7c196f38-7f83-46b8-b833-7c20d1b508a4" />
 <img width="400" height="200" alt="chromatic_aberration_lateral" src="https://github.com/user-attachments/assets/79988773-d2d3-4fcb-b3c6-9a959ed51c29" />
 
@@ -12,8 +14,6 @@ ABRAM can process albedo maps in different formats (tiff, png, jpg...) and bit d
 - gamma: raise the albedo values to the power of the provided coefficient.
 
 The albedo is a number typically between 0 and 1, but in most cases the data points of the raw map will be comprised between 0 and 2^Nb - 1, being Nb the bit depth, to cover the entire depth domain of the image with information. So the bit depth of the map must be provided to ABRAM to allow the correct conversion to physical values. 
-
-The albedo maps must be stored in the inputs/maps/albedo folder of the main ABRAM directory. 
 
 The following ABRAM syntax will load the specified albedo map, converting the domain from [0, 255] to [0, 1] and rescaling the data so that the mean albedo will be 0.12: 
 
@@ -30,15 +30,15 @@ The operations that have been applied on the original data to produce the map ar
 ## Displacement
 Displacement maps are essential to model craters, cliffs, mountains and elevation changes across the surface of the body. 
 
-These maps are usually provided in tiff format and they refer to changes in radius with respect to a reference sphere or ellipsoid. Make sure to use the same radii values in the ABRAM body model. Each map also comes with a scaling factor associated. Provide in the ABRAM inputs the correct scaling factor to convert to meters the displacement map data value. 
+The displacement maps must be stored in the inputs/maps/displacement folder of the main ABRAM directory. 
 
 <img width="400" height="200" src="https://github.com/user-attachments/assets/8117e5e2-421a-44c8-8ac6-8853291d4995" />
 <img width="400" height="200" src="https://github.com/user-attachments/assets/e65d82ef-3d0e-453a-9afc-73e7725e5e0b" />
 
+These maps are usually provided in tiff format and they refer to changes in radius with respect to a reference sphere or ellipsoid. Make sure to use the same radii values in the ABRAM body model. Each map also comes with a scaling factor associated. Provide in the ABRAM inputs the correct scaling factor to convert to meters the displacement map data value. 
+
 The bit depth of displacement maps must be most often set to 1 as their values already refer to the physical unit (the domain of the displacement is not between 0 and 1). However, this may not be the case for some maps. Always check the documentation attached with the map you are using. 
  
-The displacement maps must be stored in the inputs/maps/displacement folder of the main ABRAM directory. 
-
 The following ABRAM syntax will load the specified displacement map, multiplying all the values for 1000 to return the value in meters: 
 
     displacement: {filename: moon/ldem_4.tif, depth: 1, scale: 1000.0}
@@ -53,9 +53,9 @@ Note that displacement maps can also be produced synthetically to model artifici
 
 
 ## Normal
-Normal maps provide the local orientation of the surface, allowing to model effectively shadows caused by viewing conditions. Normal maps are stored as RGB images with a component of the vector for each channel. 
-
-Normal maps are rarely found online, and when they are, they are available in very low resolution. Normal maps can be generated from displacement maps using plane fitting or mean normals algorithms.
+Normal maps provide the local orientation of the surface, allowing to model effectively shadows caused by viewing conditions. Normal maps are stored as RGB images with a component of the vector for each channel.
+ 
+The normal maps must be stored in the inputs/maps/normal folder of the main ABRAM directory. 
 
 A normal map must have a frame of definition of the normals attached with it. Two frames may be used in ABRAM, the body-fixed or the local one. The former is more efficient for ABRAM operations but it is less common than the latter. A Normal Body Map (NBM) of the Moon on the left is compared with a Normal Local Map (NLM) on the right.
 
@@ -66,10 +66,12 @@ The following ABRAM syntax will load the normal map in the specified frame, conv
 
     normal: {filename: moon/Moon_LRO_LOLA_NBM_Global_4ppd_pizzetti2025.tif, depth: 32.0, frame: body}
 
-High-resolution high-depth normal maps of different planets and moons of the solar system have been generated as a byproduct of ABRAM development and are available at the following [link](https://zenodo.org/records/14936972).
+Normal maps are rarely found online, and when they are, they are available in very low resolution. Normal maps can be generated from displacement maps using plane fitting or mean normals algorithms. High-resolution high-depth normal maps of different planets and moons of the solar system have been generated as a byproduct of ABRAM development and are available at the following [link](https://zenodo.org/records/14936972).
 
 ## Horizon
 Horizon maps provide the critical elevation angle over which there is no possibility to have occluding elements in the scene. This map can reduce greatly the computational time of the rendering when occlusions check are activated as the check is skipped for those points whose elevation with respect to observer and light source are over the critical value. 
+
+The normal maps must be stored in the inputs/maps/horizon folder of the main ABRAM directory. 
 
 Examples of the horizon map for the Moon and a zoomed portion are:
 
