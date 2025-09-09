@@ -12,8 +12,6 @@ Texture maps are used to increase the fidelity of the rendering as the exact loc
 
 ![temp](https://github.com/user-attachments/assets/20ef4518-5e67-48cf-a2be-605e1f6d0abc)
 
-Normal maps of different planets and moons of the solar system have been generated as a byproduct of ABRAM development and are available at the following [link](https://zenodo.org/records/14936972).
-
 # Validation
 
 ABRAM has been validated against real space images acquired by the AMIE camera on-board of the SMART-1 mission. Examples of real images (above) versus their rendering (bottom) at the same exposure time are depicted in the following pictures: 
