@@ -15,8 +15,8 @@ Generate an image corresponding to each waveband separately and append one image
 
 ---
 ### How to use hyperspectral albedo maps in ABRAM?
-Set the map dimension to hyperspectral and specify its waveband limits and bandwidth in the YML inputs or in rend.body.maps.albedo.lambda_min, rend.body.maps.albedo.lambda_max, rend.body.maps.albedo.bandwidth. For more details, see this [wiki section](https://github.com/andrepiz/abram/wiki/Texture-Maps#hyperspectral-maps)
+Set the map dimension to hyperspectral and specify its waveband limits and bandwidth in the YML inputs or in `rend.body.maps.albedo.lambda_min`, `rend.body.maps.albedo.lambda_max`, `rend.body.maps.albedo.bandwidth`. For more details, see this [wiki section](https://github.com/andrepiz/abram/wiki/Texture-Maps#hyperspectral-maps)
 
 ---
 ### How to use tiled or cropped texture maps in ABRAM?
-Specify the limits in the YML inputs or in rend.body.maps.(...).limits = [lonA, lonB; latA, latB]. For more details, see this [wiki section](https://github.com/andrepiz/abram/blob/main/test/tutorial/hyperspectral_texture/call_hyperspectral_texture.m)
+Specify the limits in the YML inputs or in `rend.body.maps.(...).limits = [lonA, lonB; latA, latB]`. For more details, see this [wiki section](https://github.com/andrepiz/abram/blob/main/test/tutorial/hyperspectral_texture/call_hyperspectral_texture.m)
