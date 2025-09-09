@@ -148,13 +148,6 @@ Finally, inside this object the original input data is stored:
 
 which can be modified directly by accessing the fields of the nested objects in order to generate a new rendering with different data. 
 
-# Texture Maps
-The user can provide texture maps to increase the fidelity of the rendering. Examples of renderings using only albedo (left), albedo + displacement (middle) and albedo + displacement + normal (right) are shown in the following: 
-
-![temp](https://github.com/user-attachments/assets/20ef4518-5e67-48cf-a2be-605e1f6d0abc)
-
-Normal maps of different planets and moons of the solar system have been generated as byproduct of ABRAM development and are available at the following [link](https://zenodo.org/records/14936972).
-
 # Tutorial Scripts
 Basic tutorial scripts are contained in the main folder:
 - [call](https://github.com/andrepiz/abram/blob/main/call.m): single-rendering call with single-thread or multi-thread parallelization and a simple post-processing script.
