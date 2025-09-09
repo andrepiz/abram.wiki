@@ -1,18 +1,18 @@
 # Methodology
 The methodology is based on the integration of radiometry equations across surface sectors (i.e. quadrangles) of a discretized sphere according to the provided Bidirectional Reflectance Distribution Function (BRDF), whose local parameters are interpolated from texture maps. The integration process results in a 3D point cloud of points that is then projected to the image frame and converted to a quantized image through direct gridding.
 
-<img width="1080" height="688" alt="flowchart" src="https://github.com/user-attachments/assets/ba387a90-2066-404d-8936-bcdbc08010d3" />
+<img width="700" height="446" alt="flowchart" src="https://github.com/user-attachments/assets/ba387a90-2066-404d-8936-bcdbc08010d3" />
 
 Several BRDFs are implemented and the user can mix them to find the most realistic model depending on the body considered. 
 
-![image](https://github.com/user-attachments/assets/5affe851-186d-4cd4-b9d6-60eaf67562ba)
+<img width="700" height="446" alt="flowchart" src="https://github.com/user-attachments/assets/5affe851-186d-4cd4-b9d6-60eaf67562ba" />
 
 # Texture Maps
-The user can provide texture maps to increase the fidelity of the rendering. Examples of renderings using only albedo (left), albedo + displacement (middle) and albedo + displacement + normal (right) are shown in the following: 
+Texture maps are used to increase the fidelity of the rendering as the exact local albedo, radius and orientation of the quadrangle can be used. Examples of renderings using only albedo (left), albedo + displacement (middle) and albedo + displacement + normal (right) maps are shown in the following: 
 
 ![temp](https://github.com/user-attachments/assets/20ef4518-5e67-48cf-a2be-605e1f6d0abc)
 
-Normal maps of different planets and moons of the solar system have been generated as byproduct of ABRAM development and are available at the following [link](https://zenodo.org/records/14936972).
+Normal maps of different planets and moons of the solar system have been generated as a byproduct of ABRAM development and are available at the following [link](https://zenodo.org/records/14936972).
 
 # Validation
 
