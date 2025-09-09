@@ -7,7 +7,6 @@ Several BRDFs are implemented and the user can mix them to find the most realist
 
 <img width="700" height="446" alt="flowchart" src="https://github.com/user-attachments/assets/5affe851-186d-4cd4-b9d6-60eaf67562ba" />
 
-# Texture Maps
 Texture maps are used to increase the fidelity of the rendering as the exact local albedo, radius and orientation of the quadrangle can be used. Examples of renderings using only albedo (left), albedo + displacement (middle) and albedo + displacement + normal (right) maps are shown in the following: 
 
 ![temp](https://github.com/user-attachments/assets/20ef4518-5e67-48cf-a2be-605e1f6d0abc)
