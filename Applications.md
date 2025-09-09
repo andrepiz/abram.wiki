@@ -3,7 +3,6 @@ ABRAM may be used to find permanent shadow regions in the vicinity of possible l
 
 https://github.com/user-attachments/assets/7c8587bc-342c-4f25-bbbd-2450f3fa660c
 
-
 # Chromatic Aberrations
 ABRAM may be used to model camera chromatic aberrations and assess their effect on the image quality:
 
