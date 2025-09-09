@@ -1,12 +1,12 @@
 Frequently Asked Questions
 
 ---
-### How to convert trajectories in ECI to ABRAM inputs?
+### How to convert trajectories defined in ECI (e.g. extracted from SPICE kernels) to ABRAM inputs?
 
 See this [tutorial](https://github.com/andrepiz/abram/blob/main/test/tutorial/moon_trajectory/call_moon_trajectory_eci.m) 
 
 ---
-### How to convert trajectories in body-fixed frame to ABRAM inputs?
+### How to convert trajectories in body-fixed frame (e.g. Moon body-fixed or ECEF) to ABRAM inputs?
 See this [tutorial](https://github.com/andrepiz/abram/blob/main/test/tutorial/moon_trajectory/call_moon_trajectory_iau.m) 
 
 ---
