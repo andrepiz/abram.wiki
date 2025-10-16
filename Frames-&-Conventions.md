@@ -1,5 +1,15 @@
 ## Conventions
+* The image of a camera is defined as what an observer would see if co-located with the camera (i.e., no flipped/mirrored axes, no axes rotations), and it corresponds to the image projected onto the “virtual image plane” [1]. The origin of image axes is defined such that the centre of the first pixel (top left pixel in the image) has coordinates (U = 1, V = 1).
 
+<img width="398" height="300" alt="image" src="https://github.com/user-attachments/assets/5428845a-1a95-4ca4-b50f-7f27218d7a75" />
+<img width="376" height="300" alt="image" src="https://github.com/user-attachments/assets/69f746bb-d3ed-40b9-a864-bf1afde5af5f" />
+
+* The principal point is at coordinates U = (res_x + 1)/2 and V = (res_y + 1)/2. An object of 1-pixel size located along the boresight of a camera will be projected to this point and will illuminate homogenously the 4 surrounding pixels, namely the rows from res_y/2 to res_y/2 + 1 and THE columns from res_x/2 to res_x/2 + 1. 
+
+
+* Quaternions follows the scalar-first rule [1].
+
+[1] IMAGES DATASETS METADATA STANDARD. European Space Agency. v1.0. 09/11/2023.
 
 ## Frames
 The following frames are used in ABRAM:
