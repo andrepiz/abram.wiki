@@ -13,17 +13,21 @@ Texture maps are used to increase the fidelity of the rendering as the exact loc
 
 # Validation
 
+
+## Moon from SMART-1
 ABRAM has been validated against real space images acquired by the AMIE camera on-board of the SMART-1 mission. Examples of real images (above) versus their rendering (bottom) at the same exposure time are depicted in the following pictures: 
 
 ![validation_amie_corr_tiled_horz](https://github.com/user-attachments/assets/5416e9f9-cfd0-48ac-bf6f-f3465ed26f1e)
 ![validation_amie_ideal_tiled_horz](https://github.com/user-attachments/assets/c73be108-327f-4f7f-94c0-2bc640a23349)
 
+## Moon from ground
 ABRAM has been validated against real images of the Moon acquired on-ground by a COTS camera. Examples of comparison with a 50mm lens of real image (left) versus the rendering (right) are:
 
 <img width="400" height="300" alt="imgFLIR_20231222212953_115_zoom" src="https://github.com/user-attachments/assets/f89f5a77-4dc8-452e-b586-38095098222e" />
 <img width="400" height="300" alt="imgFLIR_20231222212953_115_ABRAM_zoom" src="https://github.com/user-attachments/assets/7d6f071c-c3e2-4780-a322-f7d0ab20db8f" />
 
+## Vesta from DAWN
 ABRAM has been validated against real images of the Vesta asteroid acquired by the FC camera on-board of the Dawn mission. Examples of super-imposition of the rendering (white box) over the real images from the approach are shown in the following video: 
 
-https://github.com/user-attachments/assets/de321813-a99b-4723-a425-2154f29e3444
+https://github.com/user-attachments/assets/c7f7648c-5f07-40b6-b49a-37b647841402
 
