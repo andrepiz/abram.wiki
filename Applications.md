@@ -7,11 +7,13 @@ https://github.com/user-attachments/assets/7c8587bc-342c-4f25-bbbd-2450f3fa660c
 Generation of a dataset of images on a Earth LEO orbit:
 
 https://github.com/user-attachments/assets/4ae94159-0324-43b8-a9d6-bc74cd3dd86c
+Credits: Giacomo Battaglia
 
 # Moon Landing
 Dataset of images captured during a landing trajectory:
 
 https://github.com/user-attachments/assets/41b49f52-c16b-47aa-9b33-4d7b091efc49
+Credits: Elena Pilo
 
 # Chromatic Aberrations
 Analysis of camera chromatic aberrations and assessment of their effect on the image quality:
