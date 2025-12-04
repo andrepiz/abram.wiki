@@ -1,7 +1,9 @@
 # Shadows Variability
 Assessment of Lunar South Pole lighting variability:
 
-https://github.com/user-attachments/assets/7c8587bc-342c-4f25-bbbd-2450f3fa660c
+https://github.com/user-attachments/assets/7d4de374-ce40-49d9-8b89-867f4c34d3a0
+
+
 
 # Earth Imaging
 Generation of a dataset of images on a Earth LEO orbit:
