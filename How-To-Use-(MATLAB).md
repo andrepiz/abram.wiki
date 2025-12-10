@@ -158,8 +158,8 @@ which can be modified directly by accessing the fields of the nested objects in 
 
 # Tutorial Scripts
 Basic tutorial scripts are contained in the main folder:
-- [call](https://github.com/andrepiz/abram/blob/main/call.m): single-rendering call with single-thread or multi-thread parallelization and a simple post-processing script.
-- [call_multi](https://github.com/andrepiz/abram/blob/main/call_multi.m): multi-rendering call.
+- [call](https://github.com/andrepiz/abram/blob/main/call.m): single-rendering call with some post-processing scripts.
+- [call_multi](https://github.com/andrepiz/abram/blob/main/call_multi.m): multi-rendering call with real-time visualization.
 
 The repository also includes some tutorials to help users become familiar with the toolbox:
 - [hyperspectral_texture](https://github.com/andrepiz/abram/blob/main/test/tutorial/hyperspectral_texture/call_hyperspectral_texture.m): this tutorials shows how to embed an high-resolution hyperspectral albedo texture tile in the rendering workflow
