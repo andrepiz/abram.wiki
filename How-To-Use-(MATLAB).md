@@ -86,7 +86,7 @@ An overview of the structure of the configuration file and its possible entries 
     - **readout**: Readout noise with flag, sigma, and seed.
 
 ## scene
-The geometry of the scene can be provided with two different sets of parameters that use different frames. The frames and conventions used in ABRAM are defined in [Frames & Conventions](https://github.com/andrepiz/abram/wiki/Frames-&-Conventions). The first set of parameters is composed of:
+The geometry of the scene can be provided with either one of two sets of parameters using different frames. The frames and conventions used in ABRAM are defined in [Frames & Conventions](https://github.com/andrepiz/abram/wiki/Frames-&-Conventions). The first set of parameters is composed of:
 - **d_body2light**: Distance between body and light in meters.
 - **d_body2cam**: Distance between body and camera in meters.
 - **phase_angle**: Phase angle in radians.
