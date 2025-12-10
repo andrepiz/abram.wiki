@@ -2,6 +2,9 @@
 ### Unknown operating system
 Your system is not supported (yet). Please write to me at andrea.pizzetti@polimi.it
 
+### Missing files or function
+Make sure to have cloned and updated all the submodules. Go to the ABRAM repository folder and run abram_install(). These two steps must be repeated also when you update ABRAM to a new version. 
+
 # User Interface
 ### Failed to load maps
 Check the paths to the texture map provided. Maps must be stored in the inputs/maps folder, under the corresponding type folder (albedo, displacement, normal, horizon, etc...). In the YML file the user shall input only the relative filepath location. For example, if the map "albedo.tif" is located in the albedo folder, the user shall only write albedo.tif in the filename entry.
