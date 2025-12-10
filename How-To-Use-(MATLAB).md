@@ -39,13 +39,13 @@ An overview of the structure of the configuration file and its possible entries 
 ## body
 - **radius**: Radius of the celestial body in meters (m). If ellipsoid, provide radii as 2 (semi-major axis and semi-minor axis) or 3 (semi-major axis, intermediate axis and semi-minor axis) elements vector.
     - Example: `1737400.0`
-- **albedo**: The reflectance coefficient of the body, dimensionless.
+- **albedo**: The uniform albedo of the body, dimensionless. This value is ignored when an albedo map is present.
     - Example: `0.12`
-- **albedo_type**: Type of albedo used in computation. Choose one among:
+- **albedo_type**: Type of albedo used in the computations. It refers to the uniform albedo or to the albedo provided in the albedo map. Choose one among:
     - `bond`
     - `geometric`
     - `normal`
-- **maps**: Collection of texture maps. For each map the filepath and the bit depth must be provided. For each map some optional parameters such as the scale, the mean, the shift, the frame can be provided.
+- **maps**: Collection of optional texture maps. For each map the filepath and the bit depth must be provided. For each map some optional parameters such as the scale, the mean, the shift, the frame can be provided. More details in [Texture Maps](https://github.com/andrepiz/abram/wiki/Texture-Maps).
     - **albedo**: this map provides the local albedo value of the surface. the albedo is of the type defined by the albedo_type field.
         - Example: `{filename: moon/lroc_cgi/lroc_color_poles_2k.tif, depth: 8.0, mean: 0.12}`
     - **displacement**: this map provides the local displacement value with respect to the reference sphere.
@@ -58,10 +58,10 @@ An overview of the structure of the configuration file and its possible entries 
     - `lambert`: Lambertian reflection.
     - `lommel`: Lommel-Seeliger reflection.
     - `area`: Area reflection.
-    - `oren`: Oren-Nayar reflection for rough surfaces; requires `roughness `parameter.
-    - `specular`: Specular reflection for shiny surfaces; requires `shininess` parameter.
-    - `phong`: Phong reflection model blending Lambert and Specular; requires `shininess`, `weight_lambert`, and `weight_specular` parameters.
-    - `hapke`: Hapke reflection model suited for the Moon surface; requires parameters array `[b_HG, c_HG, B0_CBOE, h_CBOE, B0_SHOE, h_SHOE, roughness, filling_factor]`.
+    - `oren`: Oren-Nayar reflection, for rough surfaces; requires `roughness `parameter.
+    - `specular`: Specular reflection, for shiny surfaces; requires `shininess` parameter.
+    - `phong`: Phong reflection model, blending Lambert and Specular; requires `shininess`, `weight_lambert`, and `weight_specular` parameters.
+    - `hapke`: Hapke reflection model, suited for the Moon surface; requires parameters array `[b_HG, c_HG, B0_CBOE, h_CBOE, B0_SHOE, h_SHOE, roughness, filling_factor]`.
 
 ## camera
 - **exposure_time**: Exposure duration in seconds.
@@ -103,28 +103,42 @@ The second set is composed of:
 This set is suggested when you already have a trajectory defined in the body-fixed IAU frame. ABRAM will deal internally with all the required transformations. If your trajectory is defined in ECI, convert it to the body-fixed IAU frame of the target body first.
 
 ## setting
-- **general**
-    - `parallelization`: Boolean flag for multithreading; `false` for single-thread.
-    - Optionally specify workers: `{parallelization: true, workers: auto}`
-- **discretization**
-    - `method`: `fixed` or `adaptive`
-    - `number_points` (if fixed): number of points.
-    - `accuracy` (if adaptive): `'high'`, `'medium'`, `'low'` or numeric points per pixel.
-- **sampling**
-    - `method`: `uniform` or `projecteduniform`
-- **integration**
-    - `method`: `integral`, `trapz` (with `number_points`), or `constant`
-- **gridding**
-    - `method`: `sum` or `weightedsum`
-    - If `weightedsum`, specify `algorithm`: `area`, `diff`, `invsquared`, or `gaussian`
-- **reconstruction**
-    - `granularity`: numeric or `auto`
-    - `filter`: `nearest`, `bilinear`, `bicubic`, `lanczos2`, `lanczos3`, `gaussian`, `osculatory`
-    - `antialiasing`: boolean flag for anti-aliasing
+All the setting fields are optional. In most cases, the ABRAM default settings should work fine for your application, and you don't need to touch them. Modify them to change render engine behaviour and trade off between accuracy and performance. 
 - **saving**
-    - `filename`: Output filename without extension.
-    - `format`: File format such as `png`, `jpg`, etc.
-    - `depth`: Bit depth for the saved image (e.g., 8, 16).
+    - `filename`: string. Filename without extension of the saved image file.
+    - `format`: `'png'` or `'jpeg'`. Format of the saved image file.
+    - `depth`: 8, 16 or 32. Bit depth for the saved image file.
+- **general**
+    - `parallelization`: boolean flag. Used for multithreading, `false` for single-thread. Default is `true`.
+    - `workers`: integer. Specify the number of workers/threads. Default is `'auto'` and use the maximum number in your system.
+- **discretization**
+    - `method`: `'fixed'` or `'adaptive'`. Decision logic for the number of discretization points of the body.
+    - (if `method == 'fixed'`) `number_points`: scalar. Number of discretization points.
+    - (if `method == 'adaptive'`) `accuracy`: `'high'`, `'medium'`, `'low'` or scalar. Number of points for each active pixel of the camera.
+- **sampling**
+    - `method`: `'uniform'`, `'projecteduniform'`, `'concentrated'` or `'auto'`. Default is `'auto'`, which use `'concentrated'` at close-range, `'uniform'` when sampling limits are specified, `'projecteduniform'` otherwise.
+    - `limits`: `'fixed'` or `'auto'`. Decision logic for the sampling limits. If `'fixed'`, specify the limits in `body.lon_lims` and `body.lat_lims` as longitude and latitude in CSF frame in radians.
+    - `intersect_fov`: boolean flag. Run a FOV intersection algorithm to reduce sampling space.
+- **integration**
+    - `method`: `'integral'`, `'trapz'`, or `'constant'`. Method for radiometry integration. 
+    - (if `method== 'trapz'`) `number_points`: scalar. Number of trapezoidal integration points, default is 10.
+    - `soft_shadows`: scalar. Amount of soft shadowing, from 0 to 1. Default is 0.
+- **culling**
+    - `occlusion_method`: `'raytracing'` or `'depthbuffer'`. Method for shadows culling.
+    - `occlusion_algorithm`: `'sampling'` or `'iterative'`. Use fixed sampling or ray-marching for raytracing method.
+    - `occlusion_rays`: scalar or `'auto'`. Number of rays step or samples.
+    - `occlusion_angle`: scalar or `'auto'`. Angular extension of rays.
+    - `occlusion_accuracy`: scalar or `'auto'`. Threshold for considering a ray hit.
+    - `outrange_threshold`: scalar. Threshold for non-renderizable points expressed as a multiplier of the closest range' point. Default is 100.
+    - `impact_threshold`: scalar. Threshold for impact against body surface expressed as a percentage of body radius. Default is 5 meters for the Moon scenario.
+- **gridding**
+    - `method`: `'sum'` or `'weightedsum'`. Direct gridding method
+    - (if `method == 'weightedsum'`) `algorithm`: `'area'`, `'diff'`, `'invsquared'`, or `'gaussian'`. Kernel for gridding of continuous data into pixel array.
+    - (if `algorithm== 'gaussian'`) `gamma`: scalar. Standard deviation of the gaussian gridding kernel used to simulate PSF.
+- **reconstruction**
+    - `granularity`: scalar or `auto`. To specify super-sampling of the pixel array before direct gridding.
+    - `filter`: `nearest`, `bilinear`, `bicubic`, `lanczos2`, `lanczos3`, `gaussian`, `osculatory`. Reconstruction interpolating filter for granularity values larger than 1.
+    - `antialiasing`: boolean flag. To suppress aliasing when downsamplin the image for granularity values larger than 1.
 
 # Output Object File Structure
 The `rend` object contains the output of the rendering in terms of adimensionalized 3D Point Cloud (cloud), adimensional Power-to-Radiance PL Coefficient Matrix (matrix), Electron Count Rate array (ecr), electron count array (ec), noise matrices (noise), final image in double format (img) and adimensional depth map (depth):
