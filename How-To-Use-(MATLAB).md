@@ -27,18 +27,16 @@ A single YML file is used as main configuration file. The YML file is read by th
 
 An overview of the structure of the configuration file and its possible entries is shown in the following. Many fields can be omitted when in doubt. Note that the SI units are always used (meters).
 
-## star
-
-- **temperature**: Star's temperature in Kelvin (K).
+## light
+- **type**: Light type. Choose one among:
+    - `bb`: Black-body spectrum emission, use the ideal spectrum of a black body at the given temperature. Ideal for stars.
+    - `sun`: Use the Sun tabulated emission spectrum, provided it was downloaded from https://rredc.nrel.gov/solar/spectra/am0/.
+- **temperature**: Light temperature in Kelvin (K). Used when **type** = `bb`.
     - Example: `5782.0`
-- **radius**: Star's radius in meters (m).
+- **radius**: Light radius in meters (m).
     - Example: `6.95E8`
-- **type**: Star's type. Choose one among:
-    - `bb`: black-body type, use the ideal spectrum of a black body at the given temperature.
-    - `sun`: use the Sun tabulated spectrum, provided it was downloaded from https://rredc.nrel.gov/solar/spectra/am0/.
 
 ## body
-
 - **radius**: Radius of the celestial body in meters (m). If ellipsoid, provide radii as 2 (semi-major axis and semi-minor axis) or 3 (semi-major axis, intermediate axis and semi-minor axis) elements vector.
     - Example: `1737400.0`
 - **albedo**: The reflectance coefficient of the body, dimensionless.
@@ -88,11 +86,21 @@ An overview of the structure of the configuration file and its possible entries 
     - **readout**: Readout noise with flag, sigma, and seed.
 
 ## scene
-- **distance_body2star**: Distance between body and star in meters.
-- **distance_body2cam**: Distance between body and camera in meters.
+The geometry of the scene can be provided with two different sets of parameters that use different frames. The frames and conventions used in ABRAM are defined in [Frames & Conventions](https://github.com/andrepiz/abram/wiki/Frames-&-Conventions). The first set of parameters is composed of:
+- **d_body2light**: Distance between body and light in meters.
+- **d_body2cam**: Distance between body and camera in meters.
 - **phase_angle**: Phase angle in radians.
-- **rollpitchyaw_cami2cam**: Attitude angles (roll, pitch, yaw) of Camera frame relative to Camera Ideal frame in radians; list format.
-- **rollpitchyaw_csf2iau**: Attitude angles of Camera-target-Sun frame relative to International Astronomical Union frame in radians; list format.
+- **rpy_CAMI2CAM**: Attitude angles (roll, pitch, yaw) of Camera frame relative to Camera Ideal frame in radians; list format.
+- **rpy_CSF2IAU**: Attitude angles of Camera-target-Sun frame relative to International Astronomical Union frame in radians; list format.
+
+This set allows you to play easily with the geometry, as you can rotate the camera frame (CAM) with respect to an ideal orientation that points to the body (CAMI), or rotate the body texture (IAU) with respect to an ideal orientation that points to the light (CSF). You can also change phase angle and distances between body and light independently.
+
+The second set is composed of:
+- **pos_body2light_IAU**: Position between body and light in IAU frame in meters.
+- **pos_body2cam_IAU**: Distance between body and camera in IAU frame in meters.
+- **q_IAU2CAM**: Quaternion of CAM relative to IAU, scalar-first convention; list format.
+
+This set is suggested when you already have a trajectory defined in the body-fixed IAU frame. ABRAM will deal internally with all the required transformations. If your trajectory is defined in ECI, convert it to the body-fixed IAU frame of the target body first.
 
 ## setting
 - **general**
