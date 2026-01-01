@@ -1,23 +1,24 @@
-# Shadows Variability
-Assessment of Lunar South Pole lighting variability:
+# Light Variability at Lunar South Pole
+Credits: _Andrea Pizzetti_
 
-https://github.com/user-attachments/assets/7d4de374-ce40-49d9-8b89-867f4c34d3a0
+<img width="400" height="400" src="https://github.com/user-attachments/assets/a4925d3b-1d47-4c42-8536-5e6cd16f2541"/>
+
+# Moon Landing Sequence
+Credits: _Andrea Pizzetti_
+
+<img width="711" height="400" src="https://github.com/user-attachments/assets/048b90ce-df4c-4b80-ad86-f6385799e4d0"/>
 
 
+# Earth Imaging at Night
+Credits: _Giacomo Battaglia_
 
-# Earth Imaging
-Generation of a dataset of images on a Earth LEO orbit:
+https://github.com/user-attachments/assets/e537cf60-7145-45f6-b161-67603d8f21e2
 
-https://github.com/user-attachments/assets/4ae94159-0324-43b8-a9d6-bc74cd3dd86c
 
-Credits: Giacomo Battaglia
+# Moon Close-Range Braking Trajectory
+Credits: _Elena Pilo_
 
-# Moon Landing
-Dataset of images captured during a landing trajectory:
-
-https://github.com/user-attachments/assets/41b49f52-c16b-47aa-9b33-4d7b091efc49
-
-Credits: Elena Pilo
+https://github.com/user-attachments/assets/81c5b605-8589-4e52-aeab-4162799edde1
 
 # Chromatic Aberrations
 Analysis of camera chromatic aberrations and assessment of their effect on the image quality:
