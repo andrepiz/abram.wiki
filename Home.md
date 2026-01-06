@@ -2,7 +2,7 @@
 
 # Overview
 
-The Astronomical Bodies Rendering Application for Mission design (ABRAM) is a physically-based render engine tailored for celestial objects such as planets, moons and small bodies. ABRAM can be used for the generation of image datasets, for camera design and radiometry-related analysis, and for the usage of hardware-in-the-loop optical facilities. ABRAM has been geometrically and radiometrically validated against analytical models and ground truth images taken from ground and from space.
+ABRAM is A physically-Based Rendering Application in Matlab for celestial objects such as planets, moons and small bodies. ABRAM can be used for the generation of image datasets, for camera design and radiometry-related analysis, and for the usage of hardware-in-the-loop optical facilities. ABRAM has been geometrically and radiometrically validated against analytical models and ground truth images taken from ground and from space.
 
 Some of its core functionalities are: 
 * High-Quality Image (uint8, uint16, double) and depth map generation
