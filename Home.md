@@ -1,4 +1,4 @@
-<img width="400" height="400" alt="logo_abram_transparent_black" src="https://github.com/user-attachments/assets/e5a4fd03-7727-4019-9e9e-e6cdd823153e" />
+<img width="400" height="400" alt="logoABRAMcropped" src="https://github.com/user-attachments/assets/bd4daa9f-5964-4e02-a211-2859a2f019aa" />
 
 # Overview
 
