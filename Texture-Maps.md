@@ -100,3 +100,8 @@ The following ABRAM syntax will load the hyperspectral WAC 3-band RGB (R=689 nm,
     rend.body.maps.albedo.lambda_max = [(321 + 415)/2, (689 + 415)/2, 689 + ((689 + 415)/2 - 415)]*1e-9;
     rend.body.maps.albedo.bandwidth = [rend.camera.QExT.lambda_min(1), rend.camera.QExT.lambda_max(end)];
     rend.body.maps.albedo.domain = [0.08, 0.2; 0.12, 0.28; 0.24, 0.48];
+
+## Shape Models
+ABRAM only accepts maps in equirectangular projection (longitude/latitude map). If only a shape model in .OBJ format is available, the shape can be transformed to a displacement map using the [tmt](https://github.com/andrepiz/tmt) toolbox. An example of rendering using Bennu shape model is shown:
+
+<img width="400" height="400" src="https://github.com/user-attachments/assets/f4071f73-8cf1-42f7-b4b1-048820f82f99"/>
