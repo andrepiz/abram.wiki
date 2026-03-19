@@ -20,7 +20,14 @@ Credits: _Elena Pilo_
 
 https://github.com/user-attachments/assets/81c5b605-8589-4e52-aeab-4162799edde1
 
+# Small Bodies
+Credits: _Andrea Pizzetti_
+
+<img width="400" height="400" src="https://github.com/user-attachments/assets/f4071f73-8cf1-42f7-b4b1-048820f82f99"/>
+
 # Chromatic Aberrations
+Credits: _Andrea Pizzetti_
+
 Analysis of camera chromatic aberrations and assessment of their effect on the image quality:
 
 <img width="200" height="200" alt="chromatic_aberration_lateral" src="https://github.com/user-attachments/assets/81e5fc27-3a14-4872-a4a9-a37366c4cf37" />
