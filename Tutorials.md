@@ -38,3 +38,6 @@ The repository includes some tutorials to help users become familiar with the to
 
 # Apply camera noises
 - [call_noise.m](https://github.com/andrepiz/abram/blob/main/test/tutorial/noise/call_noise.m): apply different noises to an image of the Moon.
+
+<img width="300" height="300" alt="noise0000004" src="https://github.com/user-attachments/assets/4da2c21c-59d2-4991-86ae-84d7eb78f016" />
+<img width="300" height="300" alt="noise0000003" src="https://github.com/user-attachments/assets/a1f7883f-60e4-42db-8980-4a81ac213e21" />
