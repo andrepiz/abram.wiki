@@ -23,8 +23,11 @@ The repository includes some tutorials to help users become familiar with the to
 <img width="711" height="400" src="https://github.com/user-attachments/assets/048b90ce-df4c-4b80-ad86-f6385799e4d0"/>
 
 
-# Hyperspectral albedo maps
-- [call_hyperspectral_texture.m](https://github.com/andrepiz/abram/blob/main/test/tutorial/hyperspectral_texture/call_hyperspectral_texture.m): embed an high-resolution hyperspectral albedo texture tile in the rendering workflow.
+# Apply camera noises
+- [call_noise.m](https://github.com/andrepiz/abram/blob/main/test/tutorial/noise/call_noise.m): apply different noises to an image of the Moon.
+
+<img width="300" height="300" alt="noise0000004" src="https://github.com/user-attachments/assets/4da2c21c-59d2-4991-86ae-84d7eb78f016" />
+<img width="300" height="300" alt="noise0000003" src="https://github.com/user-attachments/assets/a1f7883f-60e4-42db-8980-4a81ac213e21" />
 
 
 # Apply chromatic aberrations
@@ -36,8 +39,7 @@ The repository includes some tutorials to help users become familiar with the to
 <img width="200" height="200" alt="chromatic_aberration_longitudinal" src="https://github.com/user-attachments/assets/722c8410-4553-465f-adf7-2fbe67b5608c" />
 <img width="200" height="200" alt="chromatic_aberration_longitudinal_far" src="https://github.com/user-attachments/assets/bdc18530-9e7b-4ca7-95dc-4d666511b861" />
 
-# Apply camera noises
-- [call_noise.m](https://github.com/andrepiz/abram/blob/main/test/tutorial/noise/call_noise.m): apply different noises to an image of the Moon.
+# Hyperspectral albedo maps
+- [call_hyperspectral_texture.m](https://github.com/andrepiz/abram/blob/main/test/tutorial/hyperspectral_texture/call_hyperspectral_texture.m): embed an high-resolution hyperspectral albedo texture tile in the rendering workflow.
 
-<img width="300" height="300" alt="noise0000004" src="https://github.com/user-attachments/assets/4da2c21c-59d2-4991-86ae-84d7eb78f016" />
-<img width="300" height="300" alt="noise0000003" src="https://github.com/user-attachments/assets/a1f7883f-60e4-42db-8980-4a81ac213e21" />
+<img width="300" height="300" alt="moon_tile_lroc_color_poles_monochromatic" src="https://github.com/user-attachments/assets/fce3396e-677e-41df-95b7-edf74a6056f3" />
