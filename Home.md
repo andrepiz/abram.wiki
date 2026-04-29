@@ -74,9 +74,10 @@ ABRAM has been developed and tested in MATLAB r2023b with the following packages
   * validation
 
 # Data Availability
-The maps are not stored on the repository but they can be download from different sources such as:
+The maps are not stored on the repository, but they can be downloaded from different sources such as:
 * [Astropedia](https://astrogeology.usgs.gov/search?target=&system=&p=1&accscope=&searchBar=)
 * [Moon SLDEM2015](https://pgda.gsfc.nasa.gov/products/54)
 * [NASA CGI Moon Kit](https://svs.gsfc.nasa.gov/4720)
+* [LROC Moon Albedo Mosaic](https://data.lroc.im-ldi.com/lroc/view_rdr/WAC_HAPKE)
 
-The maps used in the tutorial are also made available in a dedicated [Google Drive database](https://drive.google.com/drive/folders/1GPbMKoNG7YtSdgizZ4XQrh6nFkvtQ7YN?usp=drive_link).
+The maps used in the tutorial are also made available in a dedicated [Google Drive database](https://drive.google.com/drive/folders/1GPbMKoNG7YtSdgizZ4XQrh6nFkvtQ7YN?usp=drive_link) and in a [Zenodo dataset](https://zenodo.org/records/14936972)
