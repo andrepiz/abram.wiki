@@ -48,3 +48,35 @@ ABRAM has been developed and tested in MATLAB r2023b with the following packages
   <img src="https://github.com/user-attachments/assets/22ebb7a9-32e4-49f9-992c-5c37f973b47a" height="400" />
   <img src="https://github.com/user-attachments/assets/8b6ca482-f38b-41ca-b07d-0f9907651cc0" height="400" />
 </p>
+
+# Repository Structure
+* **+abram**. ABRAM Class tree.
+  * +body. It contains core functionalities to perform discretization and sampling of the body.
+  * +brdf. It contains the implementation of the BRDF functions.
+  * +render. It contains core functionalities to perform integration and gridding of the point cloud.
+
+* **code**. Functions and external libraries used by ABRAM.
+  * functions. ABRAM-specific functions that may be called at runtime.
+  * lib. External libraries used by ABRAM, such as [cvt](https://github.com/andrepiz/cvt/activity) or [yamlMatlab](https://github.com/ewiger/yamlmatlab).
+
+* **postpro**. Post-processing scripts to ease the visualization of results.
+
+* **inputs**. Texture maps and large input data files used to enhance the rendering.
+  * maps/albedo. It stores the albedo texture maps of the different bodies.
+  * maps/displacement. It stores the displacement texture maps of the different bodies.
+  * maps/normal. It stores the normal texture maps of the different bodies.
+  * maps/horizon. It stores the horizon texture maps of the different bodies.
+  * maps/radiance. It stores the radiance texture maps of the different bodies.
+
+* **test**. Tutorial, examples, and validation scripts.
+  * application
+  * tutorial
+  * validation
+
+# Data Availability
+The maps are not stored on the repository but they can be download from different sources such as:
+* [Astropedia](https://astrogeology.usgs.gov/search?target=&system=&p=1&accscope=&searchBar=)
+* [Moon SLDEM2015](https://pgda.gsfc.nasa.gov/products/54)
+* [NASA CGI Moon Kit](https://svs.gsfc.nasa.gov/4720)
+
+The maps used in the tutorial are also made available in a dedicated [Google Drive database](https://drive.google.com/drive/folders/1GPbMKoNG7YtSdgizZ4XQrh6nFkvtQ7YN?usp=drive_link).
