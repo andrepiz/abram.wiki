@@ -1,3 +1,6 @@
+This section describes the core physical principles behind ABRAM implementation. Users interested in more details can read the complete methodology in:
+> Pizzetti, A., Panicucci, P., Capolupo, F., & Topputo, F. (2026). Development and validation of a physically based rendering methodology for celestial bodies. Acta Astronautica. https://doi.org/10.1016/j.actaastro.2026.03.003.
+
 # Methodology
 The methodology is based on the integration of radiometry equations across surface sectors (i.e. quadrangles) of a discretized sphere according to the provided Bidirectional Reflectance Distribution Function (BRDF), whose local parameters are interpolated from texture maps. The integration process results in a 3D point cloud of points that is then projected to the image frame and converted to a quantized image through direct gridding.
 
