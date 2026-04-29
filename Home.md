@@ -24,7 +24,7 @@ Clone the repository and the linked submodules by running the following git comm
 
 Then, simply run the script _call()_ to generate your first rendering. If everything goes smooth, you should see an image of the Moon appear on the main installation folder. Otherwise, please refer to the [DEBUG](https://github.com/andrepiz/abram/wiki/DEBUG) section.
 
-The [tutorial](https://github.com/andrepiz/abram/wiki/Tutorials) section is your starting point for learning how to use ABRAM in your workflow. 
+The [Tutorials](https://github.com/andrepiz/abram/wiki/Tutorials) section is your starting point for learning how to use ABRAM in your workflow. If you want to know how ABRAM was made, check [The Physics Behind](https://github.com/andrepiz/abram/wiki/Tutorials) section.
 
 # Dependencies
 ABRAM has been developed and tested in MATLAB r2023b with the following packages installed:
@@ -62,11 +62,6 @@ ABRAM has been developed and tested in MATLAB r2023b with the following packages
 * **postpro**. Post-processing scripts to ease the visualization of results.
 
 * **inputs**. Texture maps and large input data files used to enhance the rendering.
-  * maps/albedo. It stores the albedo texture maps of the different bodies.
-  * maps/displacement. It stores the displacement texture maps of the different bodies.
-  * maps/normal. It stores the normal texture maps of the different bodies.
-  * maps/horizon. It stores the horizon texture maps of the different bodies.
-  * maps/radiance. It stores the radiance texture maps of the different bodies.
 
 * **test**. Tutorial, examples, and validation scripts.
   * application
@@ -74,10 +69,10 @@ ABRAM has been developed and tested in MATLAB r2023b with the following packages
   * validation
 
 # Data Availability
-The maps are not stored on the repository, but they can be downloaded from different sources such as:
+Many of the maps can be downloaded from free online sources such as:
 * [Astropedia](https://astrogeology.usgs.gov/search?target=&system=&p=1&accscope=&searchBar=)
 * [Moon SLDEM2015](https://pgda.gsfc.nasa.gov/products/54)
 * [NASA CGI Moon Kit](https://svs.gsfc.nasa.gov/4720)
 * [LROC Moon Albedo Mosaic](https://data.lroc.im-ldi.com/lroc/view_rdr/WAC_HAPKE)
 
-The maps used in the tutorial are also made available in a dedicated [Google Drive database](https://drive.google.com/drive/folders/1GPbMKoNG7YtSdgizZ4XQrh6nFkvtQ7YN?usp=drive_link) and in a [Zenodo dataset](https://zenodo.org/records/14936972)
+The maps used in the tutorials that are not available for download on official sites are stored in a dedicated [Google Drive database](https://drive.google.com/drive/folders/1GPbMKoNG7YtSdgizZ4XQrh6nFkvtQ7YN?usp=drive_link) and in a [Zenodo dataset](https://zenodo.org/records/14936972).
