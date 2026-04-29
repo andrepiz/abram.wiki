@@ -1,3 +1,5 @@
+This section outlines a non-exhaustive list of possible applications of ABRAM carried out by the users of the tool along the years.
+
 # Light Variability at Lunar South Pole
 Credits: _Andrea Pizzetti_
 
