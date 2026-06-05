@@ -89,11 +89,11 @@ An overview of the structure of the configuration file and its possible entries 
 - **transmittance**: Optical transmittance of the detector characterized by similar arrays and sampling methods as quantum_efficiency.
 - **noise**: Noise characteristics:
     - **aberration**: Aberrations with flag, Zernike coefficients as RMS of diffraction wave (tiltX, tiltY, defocus, astig45, astig0, comaY, comaX, trefoilY, trefoilX), and polychromatic flag (to compute a different PSF for each camera waveband).
-    - **smearing**: Smearing noise with flag, diffusion coefficients (alpha and beta) and standard deviation coefficient (sigma).
-    - **blooming**: Blooming noise model with flag, readout time per row [s] and direction ('up' or 'down').
+    - **blooming**: Blooming noise with flag, diffusion coefficients (alpha and beta) and standard deviation coefficient (sigma).
     - **shot**: Shot noise model with flag and random number generation seed.
-    - **prnu**: Photo-Response Non-Uniformity noise model with flag, standard deviation of non-uniformity [-], and random number generation seed.
     - **dark**: Dark current noise model with flag, dark current mean signal [e-/s], standard deviation of the multiplicative factor [-], and random number generation seed.
+    - **prnu**: Photo-Response Non-Uniformity noise model with flag, standard deviation of non-uniformity [-], and random number generation seed.
+    - **smearing**: Smearing noise model with flag, readout time per row [s] and direction ('up' or 'down').
     - **readout**: Readout noise with flag, standard deviation [e-], and random number generation seed.
 
 ## scene
