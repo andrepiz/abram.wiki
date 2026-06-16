@@ -95,6 +95,9 @@ An overview of the structure of the configuration file and its possible entries 
     - **prnu**: Photo-Response Non-Uniformity noise model with flag, standard deviation of non-uniformity [-], and random number generation seed.
     - **smearing**: Smearing noise model with flag, readout time per row [s] and direction ('up' or 'down').
     - **readout**: Readout noise with flag, standard deviation [e-], and random number generation seed.
+- **distortion**: Optical distortion parameters according to the Brown distortion model:
+    - **radial**: Radial distortion coefficients (k1, k2 and k3).
+    - **decentering**: Tangential distortion coefficients (p1 and p2).
 
 ## scene
 The geometry of the scene can be provided with either one of two sets of parameters using different frames. The frames and conventions used in ABRAM are defined in [Frames & Conventions](https://github.com/andrepiz/abram/wiki/Frames-&-Conventions). The first set of parameters is composed of:
