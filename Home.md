@@ -24,7 +24,7 @@ Clone the repository and the linked submodules by running the following git comm
 
 Then, simply run the script _call()_ to generate your first rendering. If everything goes smooth, you should see an image of the Moon appear on the main installation folder. Otherwise, please refer to the [DEBUG](https://github.com/andrepiz/abram/wiki/DEBUG) section.
 
-The [Tutorials](https://github.com/andrepiz/abram/wiki/Tutorials) section is your starting point for learning how to use ABRAM in your workflow. If you want to know how ABRAM was made, check [The Physics Behind](https://github.com/andrepiz/abram/wiki/Tutorials) section.
+The [Tutorials](https://github.com/andrepiz/abram/wiki/02-‐-Tutorials) section is your starting point for learning how to use ABRAM in your workflow. If you want to know how ABRAM was made, check [The Physics Behind](https://github.com/andrepiz/abram/wiki/06-‐-The-Physics-Behind) section.
 
 # Dependencies
 ABRAM has been developed and tested in MATLAB r2023b with the following packages installed:
