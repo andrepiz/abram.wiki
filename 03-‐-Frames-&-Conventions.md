@@ -57,6 +57,4 @@ For a body with albedo map, the value in rend.body.albedo is ignored and `w` is 
 
 Finally, there is an experimental functionality that enables you to set the correct Hapke parameters depending on your camera spectrum, by imposing `rend.body.type = 'moon'`.
 
-% References: 
-%   [Hapke1981, Hapke1984, Hapke1986, Hapke2001, Hapke2008]. Theory of Reflectance and Emittance Spectroscopy.
-%   [Sato2014]. Resolved Hapke parameter maps of the Moon.
+References: [Hapke1981, Hapke1984, Hapke1986, Hapke2001, Hapke2008] Theory of Reflectance and Emittance Spectroscopy. [Sato2014] Resolved Hapke parameter maps of the Moon.
