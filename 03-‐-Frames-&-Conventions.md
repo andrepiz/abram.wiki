@@ -33,3 +33,30 @@ The utility function `iau2abram` can be used to retrieve the set of ABRAM inputs
      [phase_angle, d_body2cam, d_body2star, rpy_CSF2IAU, rpy_CAMI2CAM] = iau2abram(pos_body2star_IAU, pos_body2cam_IAU, q_IAU2CAM, flag_debug)
  
 Use `flag_debug` to visualize the frames and check for errors.
+
+## Hapke Formulation
+
+In the current implementation, ABRAM uses the latest Hapke 2008 model with 9 free parameters. You can obtain old Hapke models by switching off some effects, modifying the parameters accordingly.
+
+- `w` [0 1]: Single-Scattering Albedo (SSA) at grain level.
+- `b_HG, c_CG` [0 1]: parameters of the Henyey-Greenstein function. Input both for double-lobed single particle phase function, or set c_CG to 1 for single-term phase function. Set anisotropy parameter b_HG = 0 for isotropic scattering or b_HG = 1 for directional scattering.
+- `B0_CBOE, h_CBOE`: amplitude and angular width of the coherent-backscattering opposition effect. Set B0_CBOE equal to 0 to not include this effect.
+- `B0_SHOE, h_SHOE`: amplitude and angular width of the shadow-hiding opposition effect. Set B0_SHOE equal to 0 to not include this effect.
+- `effective_roughness` [0, pi/2]: macroscopic roughness angle, i.e. the mean slope angle averaged on all scales
+- `filling_factor` [0 1]: related to porosity, set to 0 to not include this effect.
+
+After creating an ABRAM rend object, for a body with no albedo map, set the single-scattering albedo `w` in the field:
+
+`rend.body.albedo = w`
+
+And set the other 8 parameters in the field:
+
+`rend.body.radiometry.parameters = [b_HG, c_HG, B0_CBOE, h_CBOE, B0_SHOE, h_SHOE, effective_roughness, filling_factor]`
+
+For a body with albedo map, the value in rend.body.albedo is ignored and `w` is read from the albedo map itself. 
+
+Finally, there is an experimental functionality that enables you to set the correct Hapke parameters depending on your camera spectrum, by imposing `rend.body.type = 'moon'`.
+
+% References: 
+%   [Hapke1981, Hapke1984, Hapke1986, Hapke2001, Hapke2008]. Theory of Reflectance and Emittance Spectroscopy.
+%   [Sato2014]. Resolved Hapke parameter maps of the Moon.
