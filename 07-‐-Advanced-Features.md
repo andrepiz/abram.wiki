@@ -2,7 +2,7 @@
 Optical distortions (radial and decentering) can be obtained by modifying the field `rend.camera.distortion`. 
 Optical distortions are modeled in ABRAM using a Brown distortion model with radiometric consistency, not just with a post-processing of the final image, rather modifying the actual ray paths. The energy carried by each point is distributed to a location displaced consistently with the distorted optical ray paths, and only in this way radiometry is conserved. The following image depicts all the possible distortions:
 
-<img width="992" height="240" alt="image" src="https://github.com/user-attachments/assets/d98e9cb5-5482-4abf-a446-2d119be30476" />
+<img width="744" height="180" alt="image" src="https://github.com/user-attachments/assets/d98e9cb5-5482-4abf-a446-2d119be30476" />
 
 # Multiple Lights
 Multiple lights feature is used to simulate Earthshine or really any other planet shining over another. Considering the imaging of the Moon, the earthshine effect is appreciable only at very high phase angles (and long exposure times), given that the reflected radiance from earth is orders of magnitude lower than the emitted radiance from the Sun. The basic idea is to coadd the image of Earthshine to the original image of the Moon. the Earthshine image is generated setting the light position equal to the position of the Earth and to set the the light spectrum equal to the radiance reflected by Earth.
