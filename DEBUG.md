@@ -30,10 +30,22 @@ This is likely a problem of inconsistency between the full well capacity of the 
 ### The image is pixelated or defocused
 There may be a problem with the low resolution of the texture map(s) you are providing, especially if you are pointing nadir. Check that the texture maps have the same resolution. Check that the ground sampling distance of the camera is at least the double of the map resolution in meters per pixel. For example, to check the displacement map resolution: `rend.gsd > 2 * rend.body.maps.displacement.res_lonlat * rend.body.Rbody`. 
 
+### There are gridding artifacts in the image
+Increase the discretization accuracy in `rend.setting.discretization.accuracy`. Set "high" or a scalar number >6.
+
+<img width="400" height="400" alt="image" src="https://github.com/user-attachments/assets/46f3b2ec-8944-4c61-953d-15f48fdf6c40" />
+
 ### The image is filled with lined artifacts
 Likely there is an inconsistency in unit of measures used for the inputs or on the scaling factor of the displacement map.
 
 ### The shadows are discontinued on the surface
+Increase the occlusion rays number in `rend.setting.sampling.occlusion_rays`.
+
+### Hidden parts of the body are shining through it and visible in the final image
+Increase the occlusion rays number in `rend.setting.sampling.occlusion_rays`.
+
+<img width="400" height="400" alt="image" src="https://github.com/user-attachments/assets/06d344f0-87ea-41da-bbf2-7ed66af8dd16" />
+
 Increase the occlusion rays number in `rend.setting.sampling.occlusion_rays`.
 
 ### The shadows are too crisp
